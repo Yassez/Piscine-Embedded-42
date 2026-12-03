@@ -1,0 +1,47 @@
+// 14.2.2 Toggling the Pin -> u can switch the bit state using PINX
+
+
+// 15 TIMER0 && 16 TIMER1
+// n -> which timer
+
+// TCCRnA = mode
+// TCCRnB = prescaler
+// OCRnA = Top (match output)
+// OCRnB = compare value (match output)
+
+// basicly to set a Timer u need to :
+// set WGMn2:0 -> those byts can be separated between TCCRnA and TCCRnB and set the mode (Normal, CTC, PWM...)
+// set COMnAx -> the bit that activate on match (who in this case can also trigger the LED because OC1A are linked)
+// set CS1x -> the prescaler (a thing that can like decreasethe time to count with hte clock)
+
+// last but not least OCRnA the value to compare
+//(in our case it s  the Top value because each time we match it, the timer reset and we do it again that thanks to the mode CTC)
+
+
+//12.5
+// MCUCR |= (1 << IVSEL)
+
+// 16.5 PWM MODE
+
+
+// 15
+// timer ->
+// TCCRnA = mode
+// TTCRnB = prescaler
+// OCRnA = Top (match output)
+// OCRnB = compare value (match output)
+// TIMSKn = interruption setting
+
+// TIFRO
+// OCIEnA = interruption TOP (max value of the timer)
+// sei = interruption ON
+// ISR = activate on interruption (like an exception using sei())
+
+//16.8 Compare Match Output Unit
+// COM1x |= (1 << OC1x)
+
+//12.4 interrutpt
+// vector = 12(-1) 0x0016 TIMER1_COMPA Timer/Counter1 Compare Match A
+
+//12.5
+// MCUCR |= (1 << IVSEL)

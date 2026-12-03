@@ -1,0 +1,13 @@
+ UMSELn bit in USART Control and Status Register C (UCSRnC) selects
+between asynchronous and synchronous operation. Double Speed (asynchronous mode only) is controlled by
+the U2Xn found in the UCSRnA Register. When using synchronous mode (UMSELn = 1), the Data Direction
+Register for the XCKn pin (DDR_XCKn) controls whether the clock source is internal (Master mode) or external
+(Slave mode). The XCKn pin is only active when using synchronous mode.
+
+20.5 USART Initialization
+
+TXEN0  → active l'émission
+RXEN0  → active la réception
+UDRE0  → UDR0 est prêt à recevoir une nouvelle donnée
+RXC0   → une donnée a été reçue
+UCSZ01/UCSZ00 → nombre de bits de données
